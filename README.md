@@ -1,24 +1,13 @@
-# README
+# Untitled AI Platform
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+A platform to tie together your AI chats, documents, emails, and calendar. Currently a WIP.
 
-Things you may want to cover:
+## TODO
 
-* Ruby version
-
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+- [x] Set up Rails project
+- [x] Add Hack Club auth
+- [ ] Style the home page, dashboard and navbar
+- [ ] Add AI chat to dashboard
+- [ ] Add projects and documents
+- [ ] Add email and calendar integration
+- [ ] Add automatic project sorting

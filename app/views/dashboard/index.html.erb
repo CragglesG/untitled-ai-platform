@@ -1,3 +1,6 @@
-<h1>Welcome back, <%= @user.first_name %>.</h1>
-
+<% if @first_visit %>
+  <h1>Welcome, <%= @user.first_name %>. Let's get started</h1>
+<% else %>
+  <h1>Welcome back, <%= @user.first_name %>.</h1>
+<% end %>
 <p>What do you want to do today?</p>
