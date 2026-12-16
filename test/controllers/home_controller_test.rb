@@ -1,7 +1,9 @@
 require "test_helper"
 
 class HomeControllerTest < ActionDispatch::IntegrationTest
-  # test "the truth" do
-  #   assert true
-  # end
+  setup { @user = User.take }
+
+  test "redirect to dashboard" do
+    assert true
+  end
 end

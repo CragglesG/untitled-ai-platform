@@ -9,7 +9,7 @@ class SignUpController < ApplicationController
     if user = User.new(params.permit(:first_name, :last_name, :email_address, :password, :password_confirmation))
       if user.save
         start_new_session_for user
-        redirect_to dashboard_path( :first_visit => 1 )
+        redirect_to dashboard_path(first_visit: 1)
       else
         redirect_to sign_up_path, alert: "An error occurred while signing you up. Please try again later."
       end
