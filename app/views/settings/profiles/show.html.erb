@@ -1,0 +1,21 @@
+<h1>Update your profile</h1>
+<%= tag.div(flash[:alert], style: "color:red") if flash[:alert] %>
+<%= tag.div(flash[:notice], style: "color:green") if flash[:notice] %>
+
+<%= form_with model: Current.user, url: settings_profile_path do |form| %>
+  <% if form.object.errors.any? %>
+    <div id="form_error">
+      Error: <%= form.object.errors.full_messages.first %>
+    </div>
+    <br>
+  <% end %>
+
+  <div>
+    <%= form.label :first_name %>
+    <%= form.text_field :first_name, required: true, autocomplete: "given-name", placeholder: "Enter your first name" %>
+    <%= form.label :last_name %>
+    <%= form.text_field :last_name, required: true, autocomplete: "family-name", placeholder: "Enter your last name" %>
+  </div>
+
+  <%= form.submit "Update profile" %>
+<% end %>

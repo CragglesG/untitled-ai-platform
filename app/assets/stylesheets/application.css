@@ -9,14 +9,18 @@
  * Consider organizing styles into separate files for maintainability.
  */
 
-nav {
+nav.navbar {
     display: flex;
     flex-direction: row;
-    gap: 5vw;
+    gap: 1rem;
     width: 100%;
+    padding-bottom: 1rem;
 }
 
 #auth_buttons {
+    display: flex;
+    flex-direction: row;
     right: 1vw;
+    gap: 1vw;
     position: absolute;
 }

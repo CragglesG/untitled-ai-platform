@@ -11,15 +11,11 @@
 # It's strongly recommended that you check this file into your version control system.
 
 ActiveRecord::Schema[8.1].define(version: 2026_12_11_124737) do
-  create_table "products", force: :cascade do |t|
-    t.string "name"
-    t.string "string"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
+  # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_catalog.plpgsql"
 
   create_table "sessions", force: :cascade do |t|
-    t.integer "user_id", null: false
+    t.bigint "user_id", null: false
     t.string "ip_address"
     t.string "user_agent"
     t.datetime "created_at", null: false
@@ -34,7 +30,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_124737) do
     t.datetime "updated_at", null: false
     t.string "first_name"
     t.string "last_name"
-    t.virtual "name", type: :string, as: "first_name || ' ' || last_name", stored: false
+    t.virtual "name", type: :string, as: "(((first_name)::text || ' '::text) || (last_name)::text)"
     t.string "provider"
     t.string "uid"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true

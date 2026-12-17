@@ -1,0 +1,17 @@
+section.settings {
+    display: flex;
+    gap: 1rem;
+}
+
+section.settings nav {
+    width: 10vw;
+    height: 100vw;
+    border-color: grey;
+    border-width: 3px;
+    border-right-style: solid;
+    border-top-style: solid;
+}
+
+section.settings nav a {
+    display: block;
+}
