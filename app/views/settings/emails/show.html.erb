@@ -1,0 +1,24 @@
+<h1>Update your email</h1>
+<%= tag.div(flash[:alert], style: "color:red", class: "alert") if flash[:alert] %>
+<%= tag.div(flash[:notice], style: "color:green", class: "notice") if flash[:notice] %>
+
+<%= form_with model: Current.user, url: settings_email_path do |form| %>
+  <% if form.object.errors.any? %>
+    <div id="form_error">
+      Error: <%= form.object.errors.full_messages.first %>
+    </div>
+    <br>
+  <% end %>
+
+  <div>
+    <%= form.label :unconfirmed_email, "New email address" %>
+    <%= form.email_field :unconfirmed_email, required: true, autocomplete: "email", placeholder: "Enter your new email" %>
+  </div>
+
+  <div>
+    <%= form.label :password_challenge %>
+    <%= form.password_field :password_challenge, required: true, autocomplete: "current-password", placeholder: "Enter your current password" %>
+  </div>
+
+  <%= form.submit "Update email" %>
+<% end %>

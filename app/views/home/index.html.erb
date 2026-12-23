@@ -1,3 +1,5 @@
 <h1>Welcome to untitled-ai-platform</h1>
 
+<%= tag.div(flash[:alert], style: "color:red", class: "alert") if flash[:alert] %>
+<%= tag.div(flash[:notice], style: "color:green", class: "notice") if flash[:notice] %>
 <p>Finally, an actually half-helpful AI platform</p>

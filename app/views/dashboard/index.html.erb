@@ -1,6 +1,8 @@
 <% if @first_visit %>
-  <h1>Welcome, <%= @user.first_name %>. Let's get started</h1>
+  <h1>Welcome, <%= @user.first_name %>. Let's get started.</h1>
 <% else %>
   <h1>Welcome back, <%= @user.first_name %>.</h1>
 <% end %>
+<%= tag.div(flash[:alert], style: "color:red", class: "alert") if flash[:alert] %>
+<%= tag.div(flash[:notice], style: "color:green", class: "notice") if flash[:notice] %>
 <p>What do you want to do today?</p>

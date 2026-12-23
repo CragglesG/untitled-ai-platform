@@ -1,14 +1,19 @@
 Rails.application.routes.draw do
   resource :sign_up
-  resources :products
   resource :session
   resources :passwords, param: :token
 
   namespace :settings do
     resource :password, only: [ :show, :update ]
     resource :profile, only: [ :show, :update ]
+    resource :user, only: [ :show, :destroy ]
+    resource :email, only: [ :show, :update ]
 
     root to: redirect("/settings/profile")
+  end
+
+  namespace :email do
+    resources :confirmations, param: :token, only: [ :show ]
   end
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html

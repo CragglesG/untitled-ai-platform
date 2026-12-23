@@ -1,0 +1,11 @@
+<h1>Verify your email address</h1>
+
+<p>
+  Hi <%= @first_name %>,
+  <br>
+  Thank you for signing up to <%= @app_name %>. To confirm your email, click the
+  link below. If this wasn't you, you can delete this account on
+  <%= link_to "our website", root_url %>.
+  <br>
+  <%= link_to "Confirm your email", email_confirmation_url(token: @token) %>
+</p>

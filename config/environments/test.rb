@@ -52,4 +52,6 @@ Rails.application.configure do
   config.action_controller.raise_on_missing_callback_actions = true
 
   config.app_url = "http://example.com/"
+
+  config.app_name = "Untitled AI Platform"
 end

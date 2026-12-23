@@ -24,3 +24,23 @@ nav.navbar {
     gap: 1vw;
     position: absolute;
 }
+
+.alert, #form_error {
+    width: 100%;
+    border-width: 2px;
+    border-radius: 5px;
+    border-color: red;
+    border-style: solid;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.notice {
+    width: 100%;
+    border-width: 2px;
+    border-radius: 5px;
+    border-color: green;
+    border-style: solid;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}

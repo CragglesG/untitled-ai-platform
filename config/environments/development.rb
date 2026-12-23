@@ -90,4 +90,6 @@ Rails.application.configure do
     from: "hi@ai.craigg.dev",
     message_stream: "outbound"
   }
+
+  config.app_name = "Untitled AI Platform"
 end

@@ -9,8 +9,9 @@ class SignUpsController < ApplicationController
   def create
     @user = User.new(sign_up_params)
     if @user.save
+      UserMailer.with(user: Current.user).email_confirmation_sign_up.deliver_later
       start_new_session_for @user
-      redirect_to dashboard_path(first_visit: 1)
+      redirect_to dashboard_path(first_visit: 1), status: :see_other, notice: "We've sent a verification email to #{@user.unconfirmed_email}. Please verify to begin."
     else
       render :show, status: :unprocessable_entity
     end
@@ -18,6 +19,6 @@ class SignUpsController < ApplicationController
 
   private
     def sign_up_params
-      params.expect(user: [:first_name, :last_name, :email_address, :password, :password_confirmation])
+      params.expect(user: [ :first_name, :last_name, :unconfirmed_email, :password, :password_confirmation ])
     end
 end
