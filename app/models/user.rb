@@ -9,6 +9,8 @@ class User < ApplicationRecord
   validates :password, confirmation: true, allow_blank: true
   validates :uid, uniqueness: { message: "There is already a user with this ID. Please try again later, and contact us if the issue persists." }
   validates :email_address, presence: true, unless: -> { unconfirmed_email.present? }
+  validates :email_address, uniqueness: { message: "There is already a user with this email. Please sign in instead." }, unless: -> { !email_address.present? }
+  validates :unconfirmed_email, uniqueness: { message: "There is already a user with this email. Please sign in instead." }, unless: -> { !unconfirmed_email.present? }
   validates :first_name, presence: true
   validates :last_name, presence: true
 

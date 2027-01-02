@@ -1,40 +1,58 @@
-<h1>Sign Up</h1>
-
-<%= form_with model: @user, url: sign_up_path do |form| %>
-  <% if form.object.errors.any? %>
-    <div id="form_error">
-      Error: <%= form.object.errors.full_messages.first %>
-    </div>
-    <br>
-  <% end %>
-
+<%= turbo_frame_tag "sign-up-modal" do %>
   <div>
-    <%= form.label :first_name %>
-    <%= form.text_field :first_name, required: true, autocomplete: "given-name", placeholder: "Enter your first name" %>
-    <%= form.label :last_name %>
-    <%= form.text_field :last_name, required: true, autocomplete: "family-name", placeholder: "Enter your last name" %>
-  </div>
+      <div class="auth-form" data-controller="modal" data-modal-modal-class="modal" data-modal-hidden-class="hidden" data-modal-background-class="modal-background" data-modal-background-hidden-class="modal-background-hidden" data-action="click@window->modal#close keyup@window->modal#close">
+          <div style="display: flex; align-items: center;">
+              <h1>Sign Up</h1>
 
-  <div>
-    <%= form.label :unconfirmed_email %>
-    <%= form.email_field :unconfirmed_email, required: true, autocomplete: "email", placeholder: "Enter your email address" %>
-  </div>
+              <!-- X Symbol
+              Source: https://www.svgrepo.com/svg/12848/x-symbol/
+              License: SVG Repo License — https://www.svgrepo.com/page/licensing/#SVG%20Repo
+               Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools  -->
+              <div data-modal-target="exitButton" class="x-svg hidden">
+                  <%= image_tag "x-svgrepo-com.svg", alt: "X icon to close the sign up form", class: "x-svg" %>
+              </div>
+          </div>
 
-  <div>
-    <%= form.label :password %>
-    <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter your password" %>
-  </div>
+          <%= form_with model: @user, url: sign_up_path do |form| %>
+            <% if form.object.errors.any? %>
+              <div id="form_error">
+                Error: <%= form.object.errors.full_messages.first %>
+              </div>
+              <br>
+            <% end %>
 
-  <div>
-    <%= form.label :password_confirmation %>
-    <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Enter your password again" %>
-  </div>
+            <div class="field-group">
+                <div class="field">
+                    <%= form.label :first_name %>
+                    <%= form.text_field :first_name, required: true, autocomplete: "given-name", placeholder: "Enter your first name" %>
+                </div>
+                <div class="field">
+                    <%= form.label :last_name %>
+                    <%= form.text_field :last_name, required: true, autocomplete: "family-name", placeholder: "Enter your last name" %>
+                </div>
+            </div>
 
-  <%= form.submit "Sign up" %>
+            <div class="field">
+              <%= form.label :unconfirmed_email %>
+              <%= form.email_field :unconfirmed_email, required: true, autocomplete: "email", placeholder: "Enter your email address" %>
+            </div>
+
+            <div class="field">
+              <%= form.label :password %>
+              <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter your password" %>
+            </div>
+
+            <div class="field">
+              <%= form.label :password_confirmation %>
+              <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Enter your password again" %>
+            </div>
+
+            <%= form.submit "Sign up", class: "form-btn" %>
+          <% end %>
+
+          <%= button_to "Sign up with Hack Club", "/auth/hack_club_auth", method: :post, data: { turbo: false }, class: "form-btn" %>
+
+          <p>Already have an account? <%= link_to "Sign in here", new_session_path %></p>
+      </div>
+  </div>
 <% end %>
-
-<%= button_to "Sign up with Hack Club", "/auth/hack_club_auth", method: :post, data: { turbo: false } %>
-
-<br>
-
-<p>Already have an account? <%= link_to "Sign in here", new_session_path %></p>

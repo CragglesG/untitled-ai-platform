@@ -1,3 +1,41 @@
 #form_error {
     color: red;
 }
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+}
+
+.form-btn {
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    border-radius: 10px;
+    color: #202020;
+    background-color: #eeeeee;
+    text-decoration: none;
+    transition:
+        box-shadow 0.2s,
+        transform 0.2s;
+    border-style: none;
+}
+
+.form-btn:hover {
+    box-shadow: 2px 2px 5px #888888;
+    transform: translate(-1px, -1px);
+}
+
+.auth-form {
+    max-width: 30%;
+}
+
+.field input {
+    padding: 0.5rem;
+}

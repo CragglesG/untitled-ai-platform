@@ -5,11 +5,11 @@ section.settings {
 
 section.settings nav {
     width: 10vw;
-    height: 100vw;
     border-color: grey;
-    border-width: 3px;
+    border-width: 2px;
     border-right-style: solid;
     border-top-style: solid;
+    border-top-right-radius: 1rem;
 }
 
 section.settings nav a {

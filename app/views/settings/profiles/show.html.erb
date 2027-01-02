@@ -10,12 +10,20 @@
     <br>
   <% end %>
 
-  <div>
-    <%= form.label :first_name %>
-    <%= form.text_field :first_name, required: true, autocomplete: "given-name", placeholder: "Enter your first name" %>
-    <%= form.label :last_name %>
-    <%= form.text_field :last_name, required: true, autocomplete: "family-name", placeholder: "Enter your last name" %>
-  </div>
+    <div class="field-group">
+        <div class="field">
+            <%= form.label :first_name %>
+            <%= form.text_field :first_name, required: true, autocomplete: "given-name", placeholder: "Enter your first name" %>
+        </div>
+        <div class="field">
+            <%= form.label :last_name %>
+            <%= form.text_field :last_name, required: true, autocomplete: "family-name", placeholder: "Enter your last name" %>
+        </div>
+    </div>
 
-  <%= form.submit "Update profile" %>
+  <% if @email_confirmed %>
+    <%= form.submit "Update profile", class: "form-btn" %>
+  <% else %>
+    <%= form.submit "Update profile", class: "form-btn", disabled: true %>
+  <% end %>
 <% end %>

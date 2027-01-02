@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  resource :sign_up
+  resource :sign_up, only: [ :show, :create ]
   resource :session
   resources :passwords, param: :token
 

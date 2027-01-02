@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Untitled Ai Platform" %></title>
+    <title><%= content_for(:title) || "Untitled AI Platform" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="application-name" content="Untitled Ai Platform">
@@ -18,27 +18,34 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+
+    <%= yield(:head) if content_for?(:head) %>
   </head>
 
   <body>
+    <section class="navbar">
+        <nav class="navbar">
+            <%= link_to t("app_name"), root_path if not authenticated? %>
+            <%= link_to "Dashboard", dashboard_path if authenticated? %>
 
-    <nav class="navbar">
-        <%= link_to "Home", root_path if not authenticated? %>
-        <%= link_to "Dashboard", dashboard_path if authenticated? %>
-
-        <div id="auth_buttons">
-            <% if authenticated? %>
-              <%= link_to "Settings", settings_root_path %>
-              <%= button_to "Log out", session_path, method: :delete %>
-            <% else %>
-              <%= link_to "Sign up", sign_up_path %>
-              <%= link_to "Log in", new_session_path %>
-            <% end %>
-        </div>
-    </nav>
+            <div id="auth_buttons">
+                <% if authenticated? %>
+                <%= link_to "Settings", settings_root_path %>
+                <%= link_to "Log out", session_path, data: { turbo_method: :delete } %>
+                <% else %>
+                <%= link_to "Sign up", sign_up_path, data: { turbo_frame: "sign-up-modal" } %>
+                <%= link_to "Log in", new_session_path, data: { turbo_frame: "sign-in-modal" } %>
+                <% end %>
+            </div>
+        </nav>
+    </section>
 
     <main>
         <%= content_for(:content) ? yield(:content) : yield %>

@@ -10,20 +10,24 @@
     <br>
   <% end %>
 
-  <div>
+  <div class="field">
     <%= form.label :password_challenge %>
     <%= form.password_field :password_challenge, required: true, autocomplete: "current-password", placeholder: "Enter your current password" %>
   </div>
 
-  <div>
+  <div class="field">
     <%= form.label :password %>
     <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Enter your new password" %>
   </div>
 
-  <div>
+  <div class="field">
     <%= form.label :password_confirmation %>
     <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Enter your new password again" %>
   </div>
 
-  <%= form.submit "Update password" %>
+  <% if @email_confirmed %>
+    <%= form.submit "Update password", class: "form-btn" %>
+  <% else %>
+    <%= form.submit "Update password", class: "form-btn", disabled: true %>
+  <% end %>
 <% end %>

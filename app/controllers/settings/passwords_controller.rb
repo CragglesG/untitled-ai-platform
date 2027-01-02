@@ -1,5 +1,11 @@
 class Settings::PasswordsController < Settings::BaseController
   def show
+    if !Current.user.unconfirmed_email.nil?
+      flash.alert = "Please verify your email before updating your password."
+      @email_confirmed = false
+    else
+      @email_confirmed = true
+    end
   end
 
   def update

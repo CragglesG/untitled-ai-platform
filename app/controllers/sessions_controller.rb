@@ -8,11 +8,14 @@ class SessionsController < ApplicationController
   def create
     if user = User.find_by(email_address: params[:email_address])
       if !user.password_digest.present?
-        redirect_to new_session_path, alert: "Please sign in with Hack Club."; return
+        render :new, alert: "Please sign in with Hack Club."; return
       end
     end
 
     if user = User.authenticate_by(params.permit(:email_address, :password))
+      start_new_session_for user
+      redirect_to dashboard_path
+    elsif user = User.authenticate_by(unconfirmed_email: params[:email_address], password: params[:password])
       start_new_session_for user
       redirect_to dashboard_path
     else
@@ -35,6 +38,6 @@ class SessionsController < ApplicationController
 
   def destroy
     terminate_session
-    redirect_to new_session_path, status: :see_other
+    redirect_to root_path
   end
 end
