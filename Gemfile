@@ -69,6 +69,6 @@ end
 
 gem "omniauth_oidc", "~> 1.2"
 
-gem "cool_id", "~> 0.2.5"
+gem "cool_id", "~> 0.3.0"
 
 gem "postmark-rails", "~> 0.22.1"
